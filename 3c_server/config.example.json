@@ -1,0 +1,49 @@
+{
+  "server": {
+    "bind_ip": "0.0.0.0",
+    "port": 8080,
+    "token": "CHANGE_ME_TOKEN_16",
+    "sni": "10.0.0.5",
+    "salt": "CHANGE_ME_SALT_16",
+    "legacy_guess": true,
+    "expected_hostname": "",
+    "tls": false,
+    "cert": "cert.pem",
+    "key": "key.pem",
+    "admin_token": "",
+    "trust_proxy": false
+  },
+  "beacon": {
+    "front_host": "",
+    "sni_host": "",
+    "front_path": "/api/v1/stream",
+    "c2_port": 0,
+    "tls": null,
+    "token": "",
+    "salt": "",
+    "cert_pin": "",
+    "proc_mask": "cache-updater",
+    "lp_min": 45,
+    "lp_max": 180,
+    "debug": false,
+    "exec": {
+      "deadline_ms": 15000,
+      "reap_ms": 2000,
+      "out_max": 262144,
+      "mem_max": 524288,
+      "rq_mem_max": 16777216,
+      "max_concurrent": 2,
+      "cmd_max": 4096,
+      "poll_ms": 100,
+      "io_chunk": 4096,
+      "child_as_mb": 256,
+      "child_cpu_sec": 15
+    }
+  },
+  "build": {
+    "src": "3c_4.0.c",
+    "gcc": "gcc",
+    "timeout": 120,
+    "keep": 20
+  }
+}

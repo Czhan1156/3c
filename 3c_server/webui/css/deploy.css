@@ -1,0 +1,154 @@
+/* deploy.css — 参数中心 / 证书 / 构建 附加样式（补充 main.css，不改原文件） */
+
+.deploy-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: var(--sp-3) var(--sp-4) var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  background: var(--bg1);
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.card-head h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.card-body {
+  padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+
+.field .hint {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.field .btn-sm {
+  align-self: flex-start;
+  margin-top: var(--sp-1);
+}
+
+.chk {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.tag-rebind {
+  font-style: normal;
+  font-size: 10px;
+  padding: 1px 5px;
+  margin-left: 4px;
+  border-radius: 999px;
+  color: var(--warn);
+  background: var(--warn-dim);
+  vertical-align: middle;
+}
+
+.badge-ok { color: var(--ok); background: var(--ok-dim); }
+.badge-warn { color: var(--warn); background: var(--warn-dim); }
+.badge-err { color: var(--err); background: var(--err-dim); }
+
+.deploy-errors {
+  border: 1px solid var(--err);
+  background: var(--err-dim);
+  color: var(--err);
+  border-radius: var(--r-2);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg3);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--brand);
+  transition: width 0.25s ease;
+}
+
+.progress-bar.run { background: var(--brand); }
+.progress-bar.done { background: var(--ok); }
+.progress-bar.fail { background: var(--err); }
+
+.log-box {
+  max-height: 260px;
+  overflow: auto;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-1);
+  background: var(--bg0);
+  border: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+#param-errors {
+  white-space: pre-wrap;
+}
+
+#params-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+#cert-body .btn { margin-right: 2px; }
+
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .deploy-scroll { padding: var(--sp-2); }
+}
